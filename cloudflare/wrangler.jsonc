@@ -1,0 +1,15 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ventas-en-ruta-api",
+  "account_id": "00721a006eb79960503e345fdb2e91dc",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-12",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "vars": { "FIREBASE_PROJECT_ID": "ventas-en-ruta-a996f", "COMPANY_ID": "ventas-en-ruta", "COMPANY_NAME": "Ventas en Ruta" },
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "ventas-en-ruta",
+    "database_id": "6b2281c7-108f-4422-95c0-4b1b4f82dfd2"
+  }]
+}

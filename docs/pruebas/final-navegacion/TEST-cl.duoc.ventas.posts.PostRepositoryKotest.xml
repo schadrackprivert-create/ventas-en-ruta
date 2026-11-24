@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cl.duoc.ventas.posts.PostRepositoryKotest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-11T16:22:32.843Z" hostname="DESKTOP-8SVH8EQ" time="2.588">
+  <properties/>
+  <testcase name="GET retorna los datos recibidos de la API" classname="cl.duoc.ventas.posts.PostRepositoryKotest" time="2.453"/>
+  <testcase name="un fallo de red se propaga y no se convierte en una lista vacía" classname="cl.duoc.ventas.posts.PostRepositoryKotest" time="0.01"/>
+  <testcase name="un formulario inválido no llega al servidor" classname="cl.duoc.ventas.posts.PostRepositoryKotest" time="0.093"/>
+  <testcase name="POST recorta espacios antes de enviar" classname="cl.duoc.ventas.posts.PostRepositoryKotest" time="0.022"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

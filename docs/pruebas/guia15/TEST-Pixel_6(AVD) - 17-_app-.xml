@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="cl.duoc.ventas.delivery.EvidencePhotosTest" tests="11" failures="0" errors="0" skipped="0" time="20.626" timestamp="2026-11-04T19:50:17" hostname="localhost">
+  <properties>
+    <property name="device" value="Pixel_6(AVD) - 17" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="rotatesShrinksAndRemovesLocation" classname="cl.duoc.ventas.delivery.EvidencePhotosTest" time="0.254" />
+  <testcase name="rejectsNonImageAndRemovesIntermediateCopy" classname="cl.duoc.ventas.delivery.EvidencePhotosTest" time="0.008" />
+  <testcase name="errorDeRedMuestraReintentoYSeRecupera" classname="cl.duoc.ventas.posts.PostScreenTest" time="9.896" />
+  <testcase name="formularioVacioNoEnviaSolicitud" classname="cl.duoc.ventas.posts.PostScreenTest" time="3.664" />
+  <testcase name="muestraTitulosYPermiteDesplazarse" classname="cl.duoc.ventas.posts.PostScreenTest" time="2.025" />
+  <testcase name="cancelarEliminacionNoBorraYConfirmarlaSi" classname="cl.duoc.ventas.posts.PostScreenTest" time="2.386" />
+  <testcase name="dataStorePersisteTrasRecrearInstancia" classname="cl.duoc.ventas.profile.PersistenciaTest" time="0.346" />
+  <testcase name="roomPersisteFiltraYBorraConCascada" classname="cl.duoc.ventas.profile.PersistenciaTest" time="0.111" />
+  <testcase name="archivoNoImagenSeRechaza" classname="cl.duoc.ventas.profile.PersistenciaTest" time="0.032" />
+  <testcase name="fotoImportadaSobreviveAlBorradoDelOriginal" classname="cl.duoc.ventas.profile.PersistenciaTest" time="0.006" />
+  <testcase name="capturaCanceladaSePuedeDescartar" classname="cl.duoc.ventas.profile.PersistenciaTest" time="0.082" />
+</testsuite>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cl.duoc.ventas.posts.PostViewModelKotest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-11-12T10:18:30.549Z" hostname="DESKTOP-8SVH8EQ" time="0.057">
+  <properties/>
+  <testcase name="la carga pasa de ocupado a datos disponibles" classname="cl.duoc.ventas.posts.PostViewModelKotest" time="0.033"/>
+  <testcase name="un error permite reintentar y recupera el listado" classname="cl.duoc.ventas.posts.PostViewModelKotest" time="0.014"/>
+  <testcase name="cancelar una corrutina no se presenta como un fallo de red" classname="cl.duoc.ventas.posts.PostViewModelKotest" time="0.007"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

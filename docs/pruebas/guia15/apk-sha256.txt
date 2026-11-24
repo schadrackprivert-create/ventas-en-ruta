@@ -1,0 +1,5 @@
+
+Algorithm : SHA256
+Hash      : 9DE5664F50328253D3CBC7BFB4E233C9E9389B11FD28DD61676B181D00B7DD3E
+Path      : C:\Users\USUARIO\Desktop\APP_PRO_SC\app\build\outputs\apk\release\app-release.apk
+

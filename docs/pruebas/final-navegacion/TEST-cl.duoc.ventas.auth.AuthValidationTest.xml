@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cl.duoc.ventas.auth.AuthValidationTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-11T16:22:36.527Z" hostname="DESKTOP-8SVH8EQ" time="0.01">
+  <properties/>
+  <testcase name="requiresConsent()" classname="cl.duoc.ventas.auth.AuthValidationTest" time="0.002"/>
+  <testcase name="rejectsBlankName()" classname="cl.duoc.ventas.auth.AuthValidationTest" time="0.001"/>
+  <testcase name="rejectsMalformedEmail()" classname="cl.duoc.ventas.auth.AuthValidationTest" time="0.002"/>
+  <testcase name="validRegistration()" classname="cl.duoc.ventas.auth.AuthValidationTest" time="0.001"/>
+  <testcase name="rejectsShortPassword()" classname="cl.duoc.ventas.auth.AuthValidationTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

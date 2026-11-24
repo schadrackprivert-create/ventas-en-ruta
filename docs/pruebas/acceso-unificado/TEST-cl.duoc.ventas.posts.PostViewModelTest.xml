@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cl.duoc.ventas.posts.PostViewModelTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-12T10:18:31.386Z" hostname="DESKTOP-8SVH8EQ" time="0.025">
+  <properties/>
+  <testcase name="creacionesRepetidasNoDuplicanIdsEnLista" classname="cl.duoc.ventas.posts.PostViewModelTest" time="0.006"/>
+  <testcase name="cambiosSimuladosSeReinicianAlActualizar" classname="cl.duoc.ventas.posts.PostViewModelTest" time="0.008"/>
+  <testcase name="dobleEnvioMientrasOcupadoSeIgnora" classname="cl.duoc.ventas.posts.PostViewModelTest" time="0.003"/>
+  <testcase name="errorConservaFormularioSinEjecutarCallback" classname="cl.duoc.ventas.posts.PostViewModelTest" time="0.004"/>
+  <testcase name="errorDeRefrescoConservaListaAnterior" classname="cl.duoc.ventas.posts.PostViewModelTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

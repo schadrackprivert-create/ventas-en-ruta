@@ -1,0 +1,11 @@
+
+cl.duoc.ventas.NavigationTest:..
+cl.duoc.ventas.delivery.EvidencePhotosTest:..
+cl.duoc.ventas.posts.PostScreenTest:....
+cl.duoc.ventas.profile.PersistenciaTest:.....
+
+Time: 15.063
+
+OK (13 tests)
+
+

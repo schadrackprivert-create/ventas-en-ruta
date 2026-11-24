@@ -1,0 +1,37 @@
+.gradle/
+.idea/
+local.properties
+**/build/
+tmp/
+**/__pycache__/
+backend/data/
+*.log
+app/google-services.json
+*.p8
+*.jks
+*.p12
+.kotlin/
+.venv/
+*.keystore
+keystore.properties
+release-signing/
+**/node_modules/
+**/.wrangler/
+**/.dev.vars*
+cloudflare/import-private.sql
+
+# Archivos privados y artefactos locales
+.env
+.env.*
+!.env.example
+**/credentials.json
+**/signing/
+*.sqlite
+*.sqlite3
+*.db
+*.apk
+*.aab
+*.zip
+# Capturas locales que pueden contener cuentas o datos personales
+docs/capturas/
+entregables/*.png

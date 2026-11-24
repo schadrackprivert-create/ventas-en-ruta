@@ -1,0 +1,28 @@
+test_http_photo_roundtrip (test_evidence.EvidenceTests.test_http_photo_roundtrip) ... 127.0.0.1 - - [04/Nov/2026 16:48:30] "POST /deliveries/1/evidence HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 16:48:30] "GET /deliveries/1/evidence HTTP/1.1" 200 -
+ok
+test_invalid_images_do_not_modify_delivery (test_evidence.EvidenceTests.test_invalid_images_do_not_modify_delivery) ... ok
+test_permissions_read_and_write (test_evidence.EvidenceTests.test_permissions_read_and_write) ... ok
+test_persistence_and_metadata_without_image_in_snapshot (test_evidence.EvidenceTests.test_persistence_and_metadata_without_image_in_snapshot) ... ok
+test_photo_and_event_rollback_together (test_evidence.EvidenceTests.test_photo_and_event_rollback_together) ... ok
+test_photo_requires_en_route_and_missing_photo_404 (test_evidence.EvidenceTests.test_photo_requires_en_route_and_missing_photo_404) ... ok
+test_replace_creates_event_and_updates_photo (test_evidence.EvidenceTests.test_replace_creates_event_and_updates_photo) ... ok
+test_retry_conflict_and_terminal_state (test_evidence.EvidenceTests.test_retry_conflict_and_terminal_state) ... ok
+test_authentication_and_logout (test_server.ApiTests.test_authentication_and_logout) ... ok
+test_complete_commercial_delivery_flow (test_server.ApiTests.test_complete_commercial_delivery_flow) ... ok
+test_conflict_and_terminal_state (test_server.ApiTests.test_conflict_and_terminal_state) ... ok
+test_failed_delivery_can_retry (test_server.ApiTests.test_failed_delivery_can_retry) ... ok
+test_http_contract (test_server.ApiTests.test_http_contract) ... 127.0.0.1 - - [04/Nov/2026 16:48:42] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 16:48:42] "GET /snapshot HTTP/1.1" 200 -
+127.0.0.1 - - [04/Nov/2026 16:48:42] "POST /login HTTP/1.1" 400 -
+ok
+test_idempotent_creation_and_payload_conflict (test_server.ApiTests.test_idempotent_creation_and_payload_conflict) ... ok
+test_persistence (test_server.ApiTests.test_persistence) ... ok
+test_rbac_and_assignment (test_server.ApiTests.test_rbac_and_assignment) ... ok
+test_users_and_session_revocation (test_server.ApiTests.test_users_and_session_revocation) ... ok
+test_validation_and_transaction_rollback (test_server.ApiTests.test_validation_and_transaction_rollback) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 17.008s
+
+OK

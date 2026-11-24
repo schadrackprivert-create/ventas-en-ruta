@@ -1,0 +1,46 @@
+test_http_photo_roundtrip (test_evidence.EvidenceTests.test_http_photo_roundtrip) ... 127.0.0.1 - - [12/Nov/2026 07:20:17] "POST /deliveries/1/evidence HTTP/1.1" 200 -
+127.0.0.1 - - [12/Nov/2026 07:20:17] "GET /deliveries/1/evidence HTTP/1.1" 200 -
+ok
+test_invalid_images_do_not_modify_delivery (test_evidence.EvidenceTests.test_invalid_images_do_not_modify_delivery) ... ok
+test_permissions_read_and_write (test_evidence.EvidenceTests.test_permissions_read_and_write) ... ok
+test_persistence_and_metadata_without_image_in_snapshot (test_evidence.EvidenceTests.test_persistence_and_metadata_without_image_in_snapshot) ... ok
+test_photo_and_event_rollback_together (test_evidence.EvidenceTests.test_photo_and_event_rollback_together) ... ok
+test_photo_requires_en_route_and_missing_photo_404 (test_evidence.EvidenceTests.test_photo_requires_en_route_and_missing_photo_404) ... ok
+test_replace_creates_event_and_updates_photo (test_evidence.EvidenceTests.test_replace_creates_event_and_updates_photo) ... ok
+test_retry_conflict_and_terminal_state (test_evidence.EvidenceTests.test_retry_conflict_and_terminal_state) ... ok
+test_assignment_persists_after_restart (test_firebase_identity.FirebaseTests.test_assignment_persists_after_restart) ... ok
+test_certificate_outage_fails_closed (test_firebase_identity.FirebaseTests.test_certificate_outage_fails_closed) ... ok
+test_demo_login_disabled (test_firebase_identity.FirebaseTests.test_demo_login_disabled) ... ok
+test_disabled_user_rejected (test_firebase_identity.FirebaseTests.test_disabled_user_rejected) ... ok
+test_duplicate_assignment_does_not_replace (test_firebase_identity.FirebaseTests.test_duplicate_assignment_does_not_replace) ... ok
+test_invalid_claims (test_firebase_identity.FirebaseTests.test_invalid_claims) ... ok
+test_no_assignment_denies_access (test_firebase_identity.FirebaseTests.test_no_assignment_denies_access) ... ok
+test_role_from_server_not_claim (test_firebase_identity.FirebaseTests.test_role_from_server_not_claim) ... ok
+test_tampered_token_rejected (test_firebase_identity.FirebaseTests.test_tampered_token_rejected) ... ok
+test_valid_signature_identity (test_firebase_identity.FirebaseTests.test_valid_signature_identity) ... ok
+test_expired_session_rejected (test_security.SecurityTests.test_expired_session_rejected) ... ok
+test_invalid_credential_types (test_security.SecurityTests.test_invalid_credential_types) ... ok
+test_throttle_and_expiry (test_security.SecurityTests.test_throttle_and_expiry) ... ok
+test_authentication_and_logout (test_server.ApiTests.test_authentication_and_logout) ... ok
+test_complete_commercial_delivery_flow (test_server.ApiTests.test_complete_commercial_delivery_flow) ... ok
+test_conflict_and_terminal_state (test_server.ApiTests.test_conflict_and_terminal_state) ... ok
+test_failed_delivery_can_retry (test_server.ApiTests.test_failed_delivery_can_retry) ... ok
+test_http_contract (test_server.ApiTests.test_http_contract) ... 127.0.0.1 - - [12/Nov/2026 07:20:32] "GET /health HTTP/1.1" 200 -
+127.0.0.1 - - [12/Nov/2026 07:20:32] "GET /snapshot HTTP/1.1" 200 -
+127.0.0.1 - - [12/Nov/2026 07:20:32] "POST /login HTTP/1.1" 400 -
+ok
+test_idempotent_creation_and_payload_conflict (test_server.ApiTests.test_idempotent_creation_and_payload_conflict) ... ok
+test_persistence (test_server.ApiTests.test_persistence) ... ok
+test_rbac_and_assignment (test_server.ApiTests.test_rbac_and_assignment) ... ok
+test_users_and_session_revocation (test_server.ApiTests.test_users_and_session_revocation) ... ok
+test_validation_and_transaction_rollback (test_server.ApiTests.test_validation_and_transaction_rollback) ... ok
+test_health_and_no_store (test_wsgi.WsgiTests.test_health_and_no_store) ... ok
+test_malformed_json (test_wsgi.WsgiTests.test_malformed_json) ... ok
+test_missing_verifier_fails_closed (test_wsgi.WsgiTests.test_missing_verifier_fails_closed) ... ok
+test_oversize_rejected_before_read (test_wsgi.WsgiTests.test_oversize_rejected_before_read) ... ok
+test_password_demo_cannot_authenticate (test_wsgi.WsgiTests.test_password_demo_cannot_authenticate) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 22.237s
+
+OK

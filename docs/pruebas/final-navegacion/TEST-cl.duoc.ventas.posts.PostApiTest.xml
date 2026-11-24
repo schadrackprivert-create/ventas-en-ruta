@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cl.duoc.ventas.posts.PostApiTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-11-11T16:22:35.584Z" hostname="DESKTOP-8SVH8EQ" time="0.655">
+  <properties/>
+  <testcase name="postEnviaJsonSinCredencialesComerciales" classname="cl.duoc.ventas.posts.PostApiTest" time="0.585"/>
+  <testcase name="datosInvalidosNoLleganALaRed" classname="cl.duoc.ventas.posts.PostApiTest" time="0.005"/>
+  <testcase name="erroresHttpDeLecturaNoSeConfundenConListaVacia" classname="cl.duoc.ventas.posts.PostApiTest" time="0.014"/>
+  <testcase name="consultaListaYDetalle" classname="cl.duoc.ventas.posts.PostApiTest" time="0.017"/>
+  <testcase name="deleteAcepta204YRechaza500" classname="cl.duoc.ventas.posts.PostApiTest" time="0.014"/>
+  <testcase name="putReemplazaYPatchSoloEnviaTitulo" classname="cl.duoc.ventas.posts.PostApiTest" time="0.016"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

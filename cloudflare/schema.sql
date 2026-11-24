@@ -1,0 +1,15 @@
+CREATE TABLE IF NOT EXISTS state (
+  id INTEGER PRIMARY KEY CHECK(id=1),
+  body TEXT NOT NULL,
+  revision INTEGER NOT NULL DEFAULT 0,
+  commit_id TEXT NOT NULL DEFAULT ''
+);
+CREATE TABLE IF NOT EXISTS firebase_access (
+  uid TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL UNIQUE
+);
+CREATE TABLE IF NOT EXISTS evidence (
+  delivery_id INTEGER PRIMARY KEY,
+  image_base64 TEXT NOT NULL,
+  digest TEXT NOT NULL
+);

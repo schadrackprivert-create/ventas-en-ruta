@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cl.duoc.ventas.profile.ValidacionUsuarioTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-11T16:22:36.274Z" hostname="DESKTOP-8SVH8EQ" time="0.006">
+  <properties/>
+  <testcase name="fotoYTerminosSonObligatoriosAunqueElTextoSeaValido" classname="cl.duoc.ventas.profile.ValidacionUsuarioTest" time="0.003"/>
+  <testcase name="espaciosNoCuentanComoNombreODireccion" classname="cl.duoc.ventas.profile.ValidacionUsuarioTest" time="0.001"/>
+  <testcase name="formularioVacioMuestraTodosLosErrores" classname="cl.duoc.ventas.profile.ValidacionUsuarioTest" time="0.0"/>
+  <testcase name="limitesValidosPermitenGuardar" classname="cl.duoc.ventas.profile.ValidacionUsuarioTest" time="0.0"/>
+  <testcase name="correoIncompletoYClaveCortaSeRechazan" classname="cl.duoc.ventas.profile.ValidacionUsuarioTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

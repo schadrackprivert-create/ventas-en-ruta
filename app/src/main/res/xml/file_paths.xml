@@ -1,0 +1,4 @@
+<paths xmlns:android="http://schemas.android.com/apk/res/android">
+    <cache-path name="delivery_evidence" path="delivery_evidence/" />
+    <external-files-path name="camera" path="Pictures/capturas/" />
+</paths>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="cl.duoc.ventas.OperationsTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-11-12T10:18:31.583Z" hostname="DESKTOP-8SVH8EQ" time="0.108">
+  <properties/>
+  <testcase name="soloHttpsOLocalSinCredenciales()" classname="cl.duoc.ventas.OperationsTest" time="0.057"/>
+  <testcase name="prioridadAltaHoyNoSeMarcaAtrasada()" classname="cl.duoc.ventas.OperationsTest" time="0.029"/>
+  <testcase name="cambioDeVersionGeneraNuevaAlerta()" classname="cl.duoc.ventas.OperationsTest" time="0.007"/>
+  <testcase name="terminadosNoGeneranAlertas()" classname="cl.duoc.ventas.OperationsTest" time="0.002"/>
+  <testcase name="pendientesAtrasadosYFallidosGeneranAlertas()" classname="cl.duoc.ventas.OperationsTest" time="0.006"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

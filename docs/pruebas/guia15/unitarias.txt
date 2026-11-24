@@ -1,0 +1,6 @@
+cl.duoc.ventas.auth.AuthValidationTest: tests=5, failures=0, errors=0, skipped=0
+cl.duoc.ventas.posts.PostApiTest: tests=6, failures=0, errors=0, skipped=0
+cl.duoc.ventas.posts.PostRepositoryKotest: tests=4, failures=0, errors=0, skipped=0
+cl.duoc.ventas.posts.PostViewModelKotest: tests=3, failures=0, errors=0, skipped=0
+cl.duoc.ventas.posts.PostViewModelTest: tests=5, failures=0, errors=0, skipped=0
+cl.duoc.ventas.profile.ValidacionUsuarioTest: tests=5, failures=0, errors=0, skipped=0
