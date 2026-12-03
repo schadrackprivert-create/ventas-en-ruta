@@ -21,10 +21,10 @@ La base comercial se vació el 20/11/2026 a petición del propietario, conservan
 - Correo: **sc.privert@duocuc.cl**.
 - Acceso: **Ya tengo cuenta → Iniciar sesión**, con correo y contraseña.
 - La contraseña se entrega por un canal privado; no se publica en este repositorio.
-- Estado al 03/12/2026: cuenta creada en Firebase y correo de verificación enviado. Falta abrir el enlace recibido, iniciar sesión en la app y aprobar su solicitud comercial desde la cuenta administradora.
-- El rol se asigna al aprobar la solicitud; esta cuenta no recibe permisos de administrador automáticamente.
+- Estado al 03/12/2026: correo verificado y acceso comercial aprobado. Inicio de sesión con correo probado en el emulador con la APK 1.8.
+- Rol: **Administrador**, asignado por autorización explícita del propietario para evaluar las funciones.
 
-La cuenta todavía no debe presentarse como lista para evaluar hasta completar verificación y aprobación.
+Para probarla, selecciona **Ya tengo cuenta → Iniciar sesión**, introduce el correo indicado y la contraseña entregada por privado. No uses el botón Crear cuenta: esta cuenta ya existe.
 
 ## Abrir y compilar desde GitHub
 
