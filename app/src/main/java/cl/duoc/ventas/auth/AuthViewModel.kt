@@ -82,13 +82,13 @@ class AuthViewModel(application: Application) : AndroidViewModel(application) {
             } finally { sync(); mutable.update { it.copy(busy = false) } }
         }
     }
-    fun register(name: String, email: String, password: String, accepted: Boolean) = work {
-        require(AuthValidation.registration(name, email, password, accepted) == null) {
-            AuthValidation.registration(name, email, password, accepted).orEmpty()
+    fun register(email: String, password: String, confirmation: String, accepted: Boolean) = work {
+        require(AuthValidation.registration(email, password, confirmation, accepted) == null) {
+            AuthValidation.registration(email, password, confirmation, accepted).orEmpty()
         }
         val user = checkNotNull(auth!!.createUserWithEmailAndPassword(email.trim(), password).await().user)
         // Una cuenta creada puede quedar pendiente si el envío de correo falla; se ofrece reenviar.
-        user.updateProfile(UserProfileChangeRequest.Builder().setDisplayName(name.trim()).build()).await()
+        // El nombre se completa posteriormente en Perfil; no se inventa una identidad.
         user.sendEmailVerification().await()
         sync()
         mutable.update { it.copy(message = "Cuenta creada. Revisa tu correo y abre el enlace de verificación.") }

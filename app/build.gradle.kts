@@ -14,8 +14,8 @@ android {
         applicationId = "cl.duoc.ventas"
         minSdk = 26
         targetSdk = 35
-        versionCode = 8
-        versionName = "1.7"
+        versionCode = 9
+        versionName = "1.8"
         val apiUrl = providers.gradleProperty("ventasApiUrl").orElse("https://ventas-en-ruta-api.ventas-en-ruta-api.workers.dev/").get()
         require(apiUrl.matches(Regex("https?://[A-Za-z0-9.:/_-]+"))) { "ventasApiUrl inválida" }
         buildConfigField("String", "API_BASE_URL", "\"$apiUrl\"")

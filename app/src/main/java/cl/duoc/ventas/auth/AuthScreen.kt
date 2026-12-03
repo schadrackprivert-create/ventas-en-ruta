@@ -52,10 +52,11 @@ fun AuthScreen(onDemo: () -> Unit, onProfiles: () -> Unit, onPosts: () -> Unit, 
     }
     val activity = LocalContext.current.activity()
     var login by rememberSaveable { mutableStateOf(false) }
-    var name by rememberSaveable { mutableStateOf("") }
     var email by rememberSaveable { mutableStateOf("") }
     // No guardar contraseñas en SavedStateHandle, preferencias ni estado serializable.
     var password by remember { mutableStateOf("") }
+    var confirmation by remember { mutableStateOf("") }
+    var googleConsent by remember { mutableStateOf(false) }
     var visible by remember { mutableStateOf(false) }
     var accepted by rememberSaveable { mutableStateOf(false) }
     var policies by rememberSaveable { mutableStateOf(false) }
@@ -64,7 +65,7 @@ fun AuthScreen(onDemo: () -> Unit, onProfiles: () -> Unit, onPosts: () -> Unit, 
     LaunchedEffect(state.error, localError) {
         if (state.error.isNotBlank() || localError.isNotBlank()) errorLocation.bringIntoView()
     }
-    LaunchedEffect(state.uid) { if (state.uid != null) password = "" }
+    LaunchedEffect(state.uid) { if (state.uid != null) { password = ""; confirmation = "" } }
     val canSend = state.configured && !state.busy
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding()
         .verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 28.dp),
@@ -76,8 +77,6 @@ fun AuthScreen(onDemo: () -> Unit, onProfiles: () -> Unit, onPosts: () -> Unit, 
             Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 if (!state.configured) Text("Registro no disponible todavía. Falta conectar Firebase para activar el correo, Google y Apple.", color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (state.uid == null) {
-                    if (!login) OutlinedTextField(name, { name = it }, label = { Text("Nombre completo") }, singleLine = true,
-                        enabled = !state.busy, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth())
                     OutlinedTextField(email, { email = it }, label = { Text("Correo electrónico") }, singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), enabled = !state.busy,
                         shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth())
@@ -87,14 +86,18 @@ fun AuthScreen(onDemo: () -> Unit, onProfiles: () -> Unit, onPosts: () -> Unit, 
                         leadingIcon = { Icon(Icons.Default.Lock, null) }, trailingIcon = {
                             IconButton(onClick = { visible = !visible }) { Icon(if (visible) Icons.Default.VisibilityOff else Icons.Default.Visibility, if (visible) "Ocultar contraseña" else "Mostrar contraseña") }
                         }, shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth())
+                    if (!login) OutlinedTextField(confirmation, { confirmation = it }, label = { Text("Confirmar contraseña") }, singleLine = true,
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), enabled = !state.busy,
+                        visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
+                        shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth())
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Checkbox(accepted, onCheckedChange = { accepted = it }, enabled = !state.busy)
                         Text("Acepto las políticas de seguridad y tratamiento de datos", style = MaterialTheme.typography.bodySmall)
                     }
                     TextButton(onClick = { policies = true }) { Text("Leer políticas") }
                     Button(onClick = {
-                        localError = if (login) "" else AuthValidation.registration(name, email, password, accepted).orEmpty()
-                        if (localError.isEmpty()) { if (login) vm.login(email, password) else vm.register(name, email, password, accepted) }
+                        localError = if (login) "" else AuthValidation.registration(email, password, confirmation, accepted).orEmpty()
+                        if (localError.isEmpty()) { if (login) vm.login(email, password) else vm.register(email, password, confirmation, accepted) }
                     }, enabled = canSend, shape = RoundedCornerShape(16.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF164DFF), contentColor = Color.White),
                         modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
@@ -102,14 +105,23 @@ fun AuthScreen(onDemo: () -> Unit, onProfiles: () -> Unit, onPosts: () -> Unit, 
                     }
                     Text("Los permisos comerciales se asignan por un administrador.", style = MaterialTheme.typography.bodySmall)
                     if (login) TextButton(onClick = { vm.reset(email) }, enabled = canSend) { Text("Olvidé mi contraseña") }
-                    TextButton(onClick = { login = !login; localError = ""; password = "" }, enabled = !state.busy) {
+                    TextButton(onClick = { login = !login; localError = ""; password = ""; confirmation = "" }, enabled = !state.busy) {
                         Text(if (login) "Crear una cuenta nueva" else "Ya tengo cuenta · Iniciar sesión")
                     }
                     HorizontalDivider()
                     Text("O continuar con", modifier = Modifier.align(Alignment.CenterHorizontally), style = MaterialTheme.typography.bodySmall)
+                    Text("Google permite crear una cuenta o iniciar sesión sin completar las contraseñas de este formulario.", style = MaterialTheme.typography.bodySmall)
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                        OutlinedButton(onClick = { activity?.let { vm.google(it, accepted) } },
-                            enabled = canSend && state.googleConfigured && activity != null,
+                        OutlinedButton(onClick = {
+                            localError = ""
+                            when {
+                                !state.configured || !state.googleConfigured -> localError = "Esta instalación no tiene la configuración de Google. Usa la APK oficial o configura Firebase antes de compilar."
+                                activity == null -> localError = "No se pudo abrir Google. Cierra y vuelve a abrir la app."
+                                !login && !accepted -> googleConsent = true
+                                else -> vm.google(activity, true)
+                            }
+                        },
+                            enabled = !state.busy,
                             colors = ButtonDefaults.outlinedButtonColors(containerColor = Color.White),
                             shape = RoundedCornerShape(16.dp), modifier = Modifier.weight(1f).height(56.dp)) {
                             Icon(painterResource(R.drawable.ic_google), "Continuar con Google", tint = Color.Unspecified, modifier = Modifier.size(24.dp))
@@ -144,6 +156,11 @@ fun AuthScreen(onDemo: () -> Unit, onProfiles: () -> Unit, onPosts: () -> Unit, 
         }
         if (cl.duoc.ventas.BuildConfig.DEBUG) TextButton(onClick = onDemo, enabled = !state.busy) { Text("Abrir demostración de ventas") }
     }
+    if (googleConsent) AlertDialog(onDismissRequest = { googleConsent = false }, title = { Text("Continuar con Google") },
+        text = { Column { Text("Para crear tu cuenta necesitas aceptar las políticas de seguridad y tratamiento de datos.")
+            TextButton(onClick = { policies = true }) { Text("Leer políticas") } } },
+        confirmButton = { TextButton(onClick = { googleConsent = false; accepted = true; activity?.let { vm.google(it, true) } }) { Text("Aceptar y continuar") } },
+        dismissButton = { TextButton(onClick = { googleConsent = false }) { Text("Cancelar") } })
     if (policies) AlertDialog(onDismissRequest = { policies = false }, title = { Text("Seguridad y tratamiento de datos") },
         text = { Column(Modifier.verticalScroll(rememberScrollState())) {
             Text("Al registrarte, Firebase Authentication procesa tu nombre, correo y credenciales para autenticarte, verificar el correo y recuperar tu cuenta. Las contraseñas no se guardan en la base local ni se escriben en registros de la app. Google y Apple gestionan la autenticación en sus propios servicios si eliges esas opciones. No se vinculan automáticamente cuentas de distintos proveedores.")
