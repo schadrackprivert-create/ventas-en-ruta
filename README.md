@@ -16,6 +16,16 @@ Para evaluar la aplicación, el evaluador debe registrarse e indicar su correo a
 
 La base comercial se vació el 20/11/2026 a petición del propietario, conservando cuentas y permisos. El administrador debe agregar los clientes, productos y rutas reales antes de probar pedidos.
 
+## Cuenta de evaluación del profesor
+
+- Correo: **sc.privert@duocuc.cl**.
+- Acceso: **Ya tengo cuenta → Iniciar sesión**, con correo y contraseña.
+- La contraseña se entrega por un canal privado; no se publica en este repositorio.
+- Estado al 03/12/2026: cuenta creada en Firebase y correo de verificación enviado. Falta abrir el enlace recibido, iniciar sesión en la app y aprobar su solicitud comercial desde la cuenta administradora.
+- El rol se asigna al aprobar la solicitud; esta cuenta no recibe permisos de administrador automáticamente.
+
+La cuenta todavía no debe presentarse como lista para evaluar hasta completar verificación y aprobación.
+
 ## Abrir y compilar desde GitHub
 
 - Android Studio, JDK 17 y SDK Android 35; mínimo Android API 26.
